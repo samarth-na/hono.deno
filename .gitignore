@@ -1,0 +1,28 @@
+# Deno
+.deno/
+deno.lock
+
+# Environment
+.env
+.env.local
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Uploads (if you want to ignore uploaded files)
+uploads/*
+!uploads/.gitkeep
+
+# Build
+dist/
+build/
