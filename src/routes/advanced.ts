@@ -53,7 +53,7 @@ advancedRoutes.get("/chained", logger, timer, (_c) => {
  * 3. CONDITIONAL MIDDLEWARE
  */
 advancedRoutes.use("/conditional/*", async (c, next) => {
-  const isDevelopment = Deno.env.get("NODE_ENV") !== "production";
+  const isDevelopment = Bun.env.NODE_ENV !== "production";
 
   if (isDevelopment) {
     console.log("🔧 Development mode - extra logging");

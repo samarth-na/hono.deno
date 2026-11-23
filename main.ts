@@ -1,7 +1,7 @@
 /**
  * HONO COMPREHENSIVE BOILERPLATE - MAIN ENTRY POINT
  * 
- * This is the main entry point for the Hono application.
+ * This is the main entry point for the Hono application, running on Bun.
  * Hono is a lightweight, ultrafast web framework for building APIs.
  * 
  * MENTAL MODEL:
@@ -35,7 +35,7 @@ import { advancedRoutes } from "./src/routes/advanced.ts";
  * The Hono constructor creates a new application instance.
  * This is the foundation of your API.
  */
-const app = new Hono();
+export const app = new Hono();
 
 /**
  * STEP 2: GLOBAL MIDDLEWARE
@@ -161,13 +161,17 @@ app.onError((err, c) => {
 /**
  * STEP 7: START THE SERVER
  * 
- * Deno.serve() starts the HTTP server.
+ * Bun.serve() starts the HTTP server.
  * app.fetch is Hono's request handler - it processes all incoming requests.
  * 
- * The server listens on port 8000 by default.
+ * The server listens on port 8000 by default. Set PORT to override it.
  */
-console.log("🚀 Server starting...");
-console.log("📚 Visit http://localhost:8000 for the API documentation");
-console.log("💡 Run with: deno task dev (for auto-reload on changes)");
+if (import.meta.main) {
+  const port = Number(Bun.env.PORT ?? 8000);
 
-Deno.serve({ port: 8000 }, app.fetch);
+  console.log("🚀 Server starting...");
+  console.log(`📚 Visit http://localhost:${port} for the API documentation`);
+  console.log("💡 Run with: bun run dev (for auto-reload on changes)");
+
+  Bun.serve({ port, fetch: app.fetch });
+}

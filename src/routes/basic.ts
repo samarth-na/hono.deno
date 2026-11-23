@@ -38,7 +38,7 @@ basicRoutes.get("/json", (c) => {
     data: {
       framework: "Hono",
       language: "TypeScript",
-      runtime: "Deno",
+      runtime: "Bun",
     },
     timestamp: new Date().toISOString(),
   });

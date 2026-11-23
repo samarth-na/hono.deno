@@ -54,16 +54,16 @@ contextRoutes.get("/request-info", (c) => {
  * Access environment variables through context
  */
 contextRoutes.get("/env", (c) => {
-  // In Deno, environment variables are accessed via Deno.env
-  const nodeEnv = Deno.env.get("NODE_ENV") || "development";
-  const port = Deno.env.get("PORT") || "8000";
+  // In Bun, environment variables are accessed via Bun.env
+  const nodeEnv = Bun.env.NODE_ENV || "development";
+  const port = Bun.env.PORT || "8000";
 
   return c.json({
     message: "Environment variables",
     environment: nodeEnv,
     port: port,
     note: "Set environment variables before starting the server",
-    example: "NODE_ENV=production PORT=3000 deno task start",
+    example: "NODE_ENV=production PORT=3000 bun run start",
   });
 });
 

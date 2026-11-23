@@ -1,6 +1,5 @@
-# Deno
-.deno/
-deno.lock
+# Bun / Node
+node_modules/
 
 # Environment
 .env

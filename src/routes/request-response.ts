@@ -125,7 +125,7 @@ requestResponseRoutes.get("/response-headers", (c) => {
   // Set custom headers
   c.header("X-Custom-Header", "Hello from Hono");
   c.header("X-API-Version", "1.0.0");
-  c.header("X-Powered-By", "Hono + Deno");
+  c.header("X-Powered-By", "Hono + Bun");
 
   return c.json({
     message: "Response with custom headers",
@@ -306,7 +306,7 @@ requestResponseRoutes.get("/raw-request", (c) => {
  * 13. MULTIPLE QUERY PARAMETERS WITH SAME NAME
  * 
  * Sometimes URLs have multiple values for the same parameter
- * Example: /search?tag=javascript&tag=typescript&tag=deno
+ * Example: /search?tag=javascript&tag=typescript&tag=bun
  */
 requestResponseRoutes.get("/multi-query", (c) => {
   // Get all values for a query parameter
@@ -316,7 +316,7 @@ requestResponseRoutes.get("/multi-query", (c) => {
   return c.json({
     message: "Multiple query parameters",
     tags: tags,
-    example: "Try: /request-response/multi-query?tag=js&tag=ts&tag=deno",
+    example: "Try: /request-response/multi-query?tag=js&tag=ts&tag=bun",
   });
 });
 

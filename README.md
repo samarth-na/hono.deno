@@ -1,4 +1,4 @@
-# Hono + TypeScript Comprehensive Boilerplate
+# Hono + Bun + TypeScript Comprehensive Boilerplate
 
 > A complete learning resource covering **every** Hono capability, from basics to advanced patterns.
 
@@ -80,7 +80,9 @@ Outgoing Response
 ```
 hono.deno/
 ├── main.ts                      # Entry point - server configuration
-├── deno.json                    # Deno configuration & dependencies
+├── package.json                 # Bun scripts & dependencies
+├── tsconfig.json                # TypeScript configuration
+├── bun.lock                     # Dependency lockfile
 ├── README.md                    # This file
 ├── src/
 │   ├── routes/                  # Route modules (organized by feature)
@@ -105,7 +107,7 @@ hono.deno/
 
 ### Prerequisites
 
-- [Deno](https://deno.land/) installed (v1.40+)
+- [Bun](https://bun.sh/) installed (v1.1+)
 - Basic understanding of HTTP and APIs
 - Basic TypeScript/JavaScript knowledge
 
@@ -115,11 +117,14 @@ hono.deno/
 # Clone or download this project
 cd hono.deno
 
+# Install dependencies
+bun install
+
 # Run in development mode (auto-reload on changes)
-deno task dev
+bun run dev
 
 # Or run in production mode
-deno task start
+bun run start
 
 # Server starts on http://localhost:8000
 ```
@@ -363,7 +368,7 @@ export DATABASE_URL=your_database_url
 export JWT_SECRET=your_secret_key
 
 # Then start
-deno task start
+bun run start
 ```
 
 ---
@@ -390,7 +395,7 @@ curl -X POST http://localhost:8000/files/upload \
   -F "file=@./path/to/file.txt"
 ```
 
-### Using Deno's fetch
+### Using fetch
 
 ```typescript
 // Simple GET
@@ -417,9 +422,9 @@ const response = await fetch("http://localhost:8000/validation/user", {
 After going through this boilerplate:
 
 1. **Build your own API** - Apply what you've learned
-2. **Add a database** - Try Deno KV, PostgreSQL, or MongoDB
-3. **Deploy to production** - Use Deno Deploy, Cloudflare Workers, or AWS
-4. **Add tests** - Use Deno's built-in test runner
+2. **Add a database** - Try Bun's built-in SQLite, PostgreSQL, or MongoDB
+3. **Deploy to production** - Use a Bun-compatible host, Cloudflare Workers, or AWS
+4. **Add tests** - Use Bun's built-in test runner
 5. **Add OpenAPI/Swagger** - Document your API
 6. **Implement real authentication** - Use OAuth, JWT properly
 7. **Add WebSockets** - Real-time communication
@@ -429,7 +434,7 @@ After going through this boilerplate:
 ## Resources
 
 - [Hono Documentation](https://hono.dev/)
-- [Deno Documentation](https://deno.land/manual)
+- [Bun Documentation](https://bun.sh/docs)
 - [Zod Documentation](https://zod.dev/)
 - [HTTP Status Codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
 - [REST API Best Practices](https://restfulapi.net/)

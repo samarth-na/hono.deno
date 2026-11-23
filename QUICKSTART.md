@@ -3,10 +3,13 @@
 ## Get Started in 30 Seconds
 
 ```bash
-# 1. Start the server
-deno task dev
+# 1. Install dependencies (first time only)
+bun install
 
-# 2. Open your browser
+# 2. Start the server
+bun run dev
+
+# 3. Open your browser
 # Visit: http://localhost:8000
 ```
 
@@ -62,10 +65,13 @@ Use `curl` (comes with most systems)
 
 ```bash
 # Development mode (auto-reload)
-deno task dev
+bun run dev
 
 # Production mode
-deno task start
+bun run start
+
+# Check types
+bun run typecheck
 
 # Check what's running on port 8000
 lsof -i :8000  # Mac/Linux
